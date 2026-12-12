@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,9 +25,21 @@ jobs:
           sleep 5
           curl -f http://localhost:8080
 
+      - name: Pages setup
+        uses: actions/configure-pages@v5
+
+      - name: Website upload karo
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./website
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
-        run: echo "Deployment successful!"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
