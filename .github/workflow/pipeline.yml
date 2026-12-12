@@ -1,0 +1,28 @@
+name: CI CD Pipeline
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code download karo
+        uses: actions/checkout@v4
+
+      - name: Docker image build karo
+        run: docker build -t my-website ./website
+
+      - name: Container chalao aur test karo
+        run: |
+          docker run -d -p 8080:80 --name test-site my-website
+          sleep 5
+          curl -f http://localhost:8080
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deployment successful!"
