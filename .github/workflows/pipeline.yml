@@ -1,3 +1,4 @@
+
 name: CI CD Pipeline
 
 on:
@@ -44,27 +45,6 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-        name: CI/CD Pipeline
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Build
-        run: echo "Building..."
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy
-        run: echo "Deploying..."
-
   notify:
     needs: [build, deploy]
     if: always()
@@ -83,6 +63,9 @@ jobs:
           from: GitHub Pipeline
           body: |
             Repository: ${{ github.repository }}
-            Build: ${{ needs.build.result }}
-            Deploy: ${{ needs.deploy.result }}
-            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Build Status: ${{ needs.build.result }}
+            Deploy Status: ${{ needs.deploy.result }}
+
+            Workflow Run:
+            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
