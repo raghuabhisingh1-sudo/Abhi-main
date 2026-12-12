@@ -44,12 +44,33 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-        notify:
+        name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "Building..."
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deploying..."
+
+  notify:
     needs: [build, deploy]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Mail bhejo
+      - name: Send Pipeline Email
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
@@ -57,10 +78,11 @@ jobs:
           secure: true
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "Pipeline result - ${{ github.repository }}"
+          subject: "Pipeline Result - ${{ github.repository }}"
           to: ${{ secrets.MAIL_USERNAME }}
           from: GitHub Pipeline
           body: |
+            Repository: ${{ github.repository }}
             Build: ${{ needs.build.result }}
             Deploy: ${{ needs.deploy.result }}
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
