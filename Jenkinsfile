@@ -29,3 +29,19 @@ pipeline {
         }
     }
 }
+post {
+    success {
+        emailext(
+            subject: "सफल: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+            body: "बिल्ड सफल रहा। विवरण यहाँ देखें: ${env.BUILD_URL}",
+            to: 'raghuabhisingh1@gmail.com'
+        )
+    }
+    failure {
+        emailext(
+            subject: "फेल: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+            body: "बिल्ड फेल हो गया। लॉग यहाँ देखें: ${env.BUILD_URL}",
+            to: 'raghuabhisingh1@gmail.com'
+        )
+    }
+}
