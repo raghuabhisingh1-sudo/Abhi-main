@@ -28,7 +28,7 @@ pipeline {
             echo 'Kuch fail hua'
         }
     }
-}
+
 post {
     success {
         emailext(
@@ -44,4 +44,5 @@ post {
             to: 'raghuabhisingh1@gmail.com'
         )
     }
+}
 }
