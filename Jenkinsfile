@@ -1,20 +1,31 @@
-notify:
-    needs: [build, deploy]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Mail bhejo
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          secure: true
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "Pipeline result - ${{ github.repository }}"
-          to: ${{ secrets.MAIL_USERNAME }}
-          from: GitHub Pipeline
-          body: |
-            Build: ${{ needs.build.result }}
-            Deploy: ${{ needs.deploy.result }}
-            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+pipeline {
+    agent any
+
+    stages {
+        stage('Code download') {
+            steps {
+                echo 'Code GitHub se aa gaya'
+                sh 'ls -la'
+            }
+        }
+
+        stage('Website files check') {
+            steps {
+                sh 'ls -la website'
+                sh 'test -f website/about.html'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline khatam hui'
+        }
+        success {
+            echo 'Sab theek raha'
+        }
+        failure {
+            echo 'Kuch fail hua'
+        }
+    }
+}
