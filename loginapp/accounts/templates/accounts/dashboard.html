@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>डैशबोर्ड | Abhi</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #f3f6fb;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px max(24px, calc((100% - 1080px) / 2));
+            border-bottom: 1px solid #e6eaf0;
+            background: #fff;
+        }
+        .brand { color: #2563eb; font-weight: 700; letter-spacing: .08em; }
+        button {
+            padding: 9px 14px;
+            border: 1px solid #d5dce7;
+            border-radius: 8px;
+            background: #fff;
+            color: #344054;
+            cursor: pointer;
+            font: inherit;
+        }
+        main { width: min(100% - 40px, 1080px); margin: 56px auto; }
+        .welcome {
+            padding: 36px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+            color: #fff;
+        }
+        h1 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 36px); }
+        .welcome p { margin: 0; color: #dbeafe; line-height: 1.6; }
+        .section-title { margin: 32px 0 14px; font-size: 20px; }
+        .card {
+            padding: 24px;
+            border: 1px solid #e6eaf0;
+            border-radius: 12px;
+            background: #fff;
+            color: #667085;
+            line-height: 1.6;
+        }
+        .card strong { color: #172033; }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="brand">ABHI</span>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">लॉगआउट</button>
+        </form>
+    </header>
+    <main>
+        <section class="welcome">
+            <h1>नमस्ते, {{ request.user.username }}!</h1>
+            <p>आप सफलतापूर्वक लॉगिन हो गए हैं। आपका डैशबोर्ड तैयार है।</p>
+        </section>
+        <h2 class="section-title">डैशबोर्ड</h2>
+        <section class="card">
+            <strong>आपका अकाउंट सक्रिय है।</strong><br>
+            यहाँ से आप अपने खाते की जानकारी देख सकते हैं।
+        </section>
+    </main>
+</body>
+</html>
